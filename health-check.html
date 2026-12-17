@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Marketing Health Check | Missam Limbu</title>
+  <meta name="description" content="How I connected four ad platforms, GA4 and Search Console to a growth forecast for the next 12 months, Claude analysis and a private PDF report at WebOracle.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="health-check.css">
+  <script src="forecast.js" defer></script>
+</head>
+<body>
+  <header class="case-nav">
+    <a class="logo" href="index.html" aria-label="Missam Limbu, home">ML</a>
+    <a href="index.html#work">← Selected work</a>
+  </header>
+  <main>
+    <div class="case-intro">
+      <p class="eyebrow">WebOracle / Full stack development / 2026</p>
+      <h1>Digital Marketing<br>Health Check</h1>
+      <p>Would your marketing budget go further with Google Ads, social media or a better landing page?</p>
+      <p>I built a web application that connects multiple digital marketing and analytics platforms to provide a unified view of business performance and growth potential. It combines campaign results with a website audit, competitor research and a brand assessment to produce a growth forecast for the next 12 months, AI analysis and a full PDF report.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="#demo">Compare channels ↓</a>
+        <a href="#report" data-report>Read sample report</a>
+        <a href="https://weboracle.com.au/tools/">Open live tool ↗</a>
+      </div>
+    </div>
+
+    <section class="example" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Where would you spend it?</h2>
+      <p>Deskline, a fictional office furniture retailer, turns over $2.4 million a year. Pick a channel and change its extra monthly budget. The forecast, analysis and report update together.</p>
+      <div class="model">
+        <div class="controls">
+          <label for="channel">Advertising channel</label>
+          <select id="channel">
+            <option value="google">Google Ads</option>
+            <option value="meta">Meta Ads</option>
+            <option value="linkedin">LinkedIn Ads</option>
+            <option value="tiktok">TikTok Ads</option>
+            <option value="openai">OpenAI Ads · Planning only</option>
+          </select>
+          <fieldset id="sources">
+            <legend>Forecast basis</legend>
+            <div class="switch">
+              <label><input type="radio" name="source" value="account" checked>Sample account</label>
+              <label><input type="radio" name="source" value="plan">Estimate</label>
+            </div>
+          </fieldset>
+          <p id="experimental" hidden>OpenAI Ads is an experimental planning option. A future reporting connection would replace these assumptions with account figures.</p>
+          <label for="budget">Extra spend per month <output id="spend" for="budget"></output></label>
+          <input type="range" id="budget" min="500" max="10000" value="2000" step="500">
+          <div id="plan" hidden>
+            <label for="rate">Conversion rate <output id="percent" for="rate"></output></label>
+            <input type="range" id="rate" min="1" max="8" value="4" step="0.5">
+            <p id="assumptions"></p>
+          </div>
+          <div id="account">
+            <strong>Sample account · Last 30 days</strong>
+            <dl>
+              <dt>Ad spend</dt><dd id="cost"></dd>
+              <dt>Conversions</dt><dd id="conversions"></dd>
+              <dt id="value-label"></dt><dd id="value"></dd>
+            </dl>
+            <p id="account-note"></p>
+          </div>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="basis"></p>
+          <span>Projected annual revenue</span>
+          <strong id="revenue"></strong>
+          <p id="growth"></p>
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="axis"><span>Extra revenue</span><span>12 months</span></div>
+          <p id="calculation"></p>
+        </div>
+      </div>
+      <div class="analysis-preview">
+        <p class="eyebrow">AI analysis / Example output</p>
+        <h3 id="finding"></h3>
+        <p id="analysis"></p>
+        <a href="#report" data-report>Read the full sample report ↓</a>
+      </div>
+      <p class="note">This browser demo uses fictional AUD figures and prewritten analysis. It assumes extra spend earns the same return as the sample month, up to the growth cap. The live tool also accounts for channel mix and brand health. No accounts or AI services are contacted here.</p>
+      <details class="inspect">
+        <summary>Inspect the forecast calculation</summary>
+        <p>I use the sample month to estimate a return per dollar. Only the extra budget contributes to growth, so existing sales don’t get counted twice.</p>
+        <pre><code id="source-code"></code></pre>
+        <samp id="trace"></samp>
+      </details>
+    </section>
+
+    <section class="walkthrough">
+      <h2>What I built</h2>
+      <div>
+        <h3>One budget across four ad platforms</h3>
+        <p>I built the assessment in React, split it into four steps and integrated it with WordPress. A business enters its industry, annual revenue, customer value and monthly marketing budget. It can use an Australian industry split or allocate the budget itself.</p>
+        <p>My PHP backend uses OAuth to read account data without making changes to campaigns. I mapped conversions from Google Ads, purchase actions from Meta Ads, website conversions from LinkedIn Ads and conversion counts from TikTok Ads into a common format. This lets me compare the latest complete 30 days with the preceding 30 days.</p>
+        <h3>When a sale has no dollar value</h3>
+        <p>In my TikTok integration, the response includes spend and conversions but no sales value. I use the business’s customer value to estimate revenue and keep that distinction visible. LinkedIn can use a separate B2B deal value. OpenAI Ads has an experimental budget model only. I’ve left the account connection for a future integration.</p>
+        <h3>Search visibility and brand health</h3>
+        <p>Users can link Google Analytics 4 (GA4) and Search Console and enter up to three competitor websites. I use Search Console for organic clicks, impressions and ranking position. A click alone never becomes a sale in the forecast.</p>
+        <p>I bring in Semrush estimates to compare keyword coverage, traffic and backlinks. Six brand questions cover everything from visual identity to customer trust. I keep the estimated brand opportunity separate from return on ad spend.</p>
+        <h3>A forecast that explains its limits</h3>
+        <p>I separate existing revenue from potential growth, cap projected growth at 100% of current revenue and flag unusually high returns. The results show projected annual revenue, estimated growth, customer acquisition cost and return on ad spend. A CFO can review efficiency while a marketing manager studies the channel split.</p>
+      </div>
+    </section>
+
+    <section class="walkthrough">
+      <h2>From AI analysis to PDF</h2>
+      <div>
+        <h3>Give Claude evidence it can cite</h3>
+        <p>After the user unlocks analysis with a work email, I combine the forecast with website crawl findings, Core Web Vitals, competitor data and brand answers. I ask Claude to identify the largest constraint, explain the commercial impact and recommend what to do first.</p>
+        <p>I validate the structured response and check its figures against the supplied evidence. If the website crawl fails, the report can flag that gap instead of inventing a technical issue.</p>
+        <h3>Finish the report after the visitor leaves</h3>
+        <p>I queue the full report in PHP against the saved assessment. Once the server accepts the job, the visitor can close the page. The report includes a phased plan, the assumptions behind the forecast and decisions to defer. WebOracle receives a private PDF link for review before following up with the business.</p>
+      </div>
+    </section>
+
+    <details id="report">
+      <summary>Full sample report <span>Deskline / 8 sections</span></summary>
+      <div class="report-content">
+        <div class="report-top">
+          <p class="eyebrow">Deskline / Fictional assessment / AUD</p>
+          <button id="print" class="button button-primary" type="button">Print / Save PDF</button>
+        </div>
+        <h2>Digital growth report</h2>
+        <p id="scenario"></p>
+        <section>
+          <h3>01 / Executive summary</h3>
+          <p id="summary"></p>
+          <p id="recommendation"></p>
+        </section>
+        <section>
+          <h3>02 / Website findings</h3>
+          <p>Deskline’s standing desk page loads a 3.8 MB product image before the price appears. The sample mobile test records a 4.1 second Largest Contentful Paint. Serve a smaller image and check the mobile result again before sending more paid traffic.</p>
+        </section>
+        <section>
+          <h3>03 / Search position</h3>
+          <p>Search Console shows 18,000 impressions and 540 clicks for standing desk searches in 30 days. That means 3% of impressions led to a click. Competitor North Bench ranks for “standing desk for small spaces”. Deskline has compact desks but no page grouping them by width.</p>
+        </section>
+        <section>
+          <h3>04 / Brand assessment</h3>
+          <p>Deskline scores 20 out of 30. Trust is the weakest area. Customers can see the warranty length on the home page but have to leave the product page to find the conditions.</p>
+          <dl class="pillars">
+            <dt>Brand foundation</dt><dd>4/5</dd>
+            <dt>Visual identity</dt><dd>4/5</dd>
+            <dt>Voice and messaging</dt><dd>3/5</dd>
+            <dt>Market awareness</dt><dd>3/5</dd>
+            <dt>Trust and credibility</dt><dd>2/5</dd>
+            <dt>Brand experience</dt><dd>4/5</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>05 / Channel analysis</h3>
+          <p id="channel-evidence"></p>
+          <table>
+            <caption>Sample accounts · Last 30 days</caption>
+            <thead><tr><th>Platform</th><th>Spend</th><th>Sales value</th><th>Return</th></tr></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+          <p>TikTok value uses $250 per conversion. Other rows use reported values. OpenAI Ads has no connected account in this tool.</p>
+        </section>
+        <section>
+          <h3>06 / Forecast for the next 12 months</h3>
+          <p id="annual"></p>
+          <table>
+            <caption>Cumulative impact of the extra budget</caption>
+            <thead><tr><th>Period</th><th>Extra spend</th><th>Extra revenue</th></tr></thead>
+            <tbody id="projection"></tbody>
+          </table>
+        </section>
+        <section>
+          <h3>07 / Recommended plan</h3>
+          <p><b>First month.</b> Resize the image, put warranty terms beside the buy button and check GA4 purchase events against completed orders.</p>
+          <p id="test-plan"></p>
+          <p><b>Months 4 to 12.</b> Publish the compact desk category, track organic clicks separately and review channel costs each month before expanding the budget.</p>
+        </section>
+        <section>
+          <h3>08 / Decisions, risks and evidence</h3>
+          <p>Hold off on committing a full year of spend. A sale can appear in more than one ad account, so adding platform totals can overstate sales. Check store orders and margins before scaling.</p>
+          <p>All figures and findings are fictional. This illustration applies a constant return to the extra budget, caps the annual increase at current revenue and excludes seasonal, brand and SEO effects. It estimates revenue, not profit.</p>
+        </section>
+      </div>
+    </details>
+    <section class="walkthrough">
+      <h2>Where it competes</h2>
+      <div>
+        <p><a href="https://support.google.com/google-ads/answer/9229976?hl=en">Google Ads Performance Planner</a> models campaign changes within Google Ads. My tool addresses a wider budget decision across paid search, social ads, SEO and the website itself.</p>
+        <p>For Deskline, a strong Google Ads return could justify a larger budget. The mobile audit gives the team a reason to test a faster product page first. Putting both findings in the same report changes the order of the work.</p>
+      </div>
+    </section>
+    <a class="next-case" href="client-portal.html">Next case study <span>Client Growth Portal →</span></a>
+  </main>
+</body>
+</html>

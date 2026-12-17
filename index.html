@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Missam Limbu's portfolio — web development, software development, and technology projects.">
+  <meta name="description" content="Explore Missam Limbu’s portfolio of web development, software development and technology projects.">
   <title>Missam Limbu | Portfolio</title>
   <link rel="preload" href="font%20files/WOFF2/Pixelion-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,35 +44,37 @@
     <section class="work-section" id="work">
       <div class="section-heading">
         <h2>Selected work</h2>
-        <p>A preview of what I’m building next.</p>
+        <p>Development at WebOracle · 2026</p>
       </div>
 
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-visual">
-            <img src="project-images/enterprise-growth-tool.png" alt="" width="1440" height="1000" loading="lazy" decoding="async">
-            <span class="project-status">Coming soon</span>
-          </div>
-          <div class="project-info">
-            <div>
-              <h3>Enterprise Growth Tool</h3>
-              <p>Coming soon · October 2026</p>
+          <a class="project-story" href="health-check.html">
+            <div class="project-visual">
+              <img src="project-images/forecast.svg" alt="" width="600" height="264">
             </div>
-            <span class="project-year">2026</span>
+            <h3>Digital Marketing Health Check</h3>
+          </a>
+          <p class="project-stack">React · PHP · OAuth · Claude · WordPress</p>
+          <p>I connected Google, Meta, LinkedIn and TikTok Ads to a growth forecast, AI analysis and a PDF report covering spend, SEO and brand health.</p>
+          <div class="project-actions">
+            <a href="health-check.html">Read case study <span aria-hidden="true">→</span></a>
+            <a href="health-check.html#demo">Explore demo</a>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-visual">
-            <img src="project-images/client-dashboard.png" alt="" width="1440" height="1000" loading="lazy" decoding="async">
-            <span class="project-status">Coming soon</span>
-          </div>
-          <div class="project-info">
-            <div>
-              <h3>Client Dashboard</h3>
-              <p>Coming soon · October 2026</p>
+          <a class="project-story" href="client-portal.html">
+            <div class="project-visual">
+              <img src="project-images/portal.svg" alt="" width="600" height="264">
             </div>
-            <span class="project-year">2026</span>
+            <h3>Client Growth Portal</h3>
+          </a>
+          <p class="project-stack">JavaScript · PHP · GA4 · Asana · Claude</p>
+          <p>I built a portal where clients can check live campaign results, approve AI recommendations and generate a report at any point in the month.</p>
+          <div class="project-actions">
+            <a href="client-portal.html">Read case study <span aria-hidden="true">→</span></a>
+            <a href="client-portal.html#demo">Explore demo</a>
           </div>
         </article>
       </div>
@@ -82,7 +84,7 @@
       <p class="about-label">A little about me</p>
       <div>
         <h2>I’m at my best when there’s a problem to understand and something useful to build.</h2>
-        <p>My background combines a Bachelor of Information Technology with hands-on experience at WebOracle, where I work full-time across API integrations, AI tools and web development.</p>
+        <p>I hold a Bachelor of Information Technology and work full time at WebOracle, building API integrations, AI tools and web applications.</p>
         <p>I’m interested in where technology is heading, but just as focused on how it can help people today. I bring an open mind to unfamiliar challenges, a willingness to question my approach and the persistence to turn a promising idea into something that works.</p>
       </div>
     </section>
@@ -109,7 +111,7 @@
     const cloudNavLinks = [...cloudNav.querySelectorAll("a[data-section]")];
     const cloudIndicator = cloudNav.querySelector(".cloud-nav-indicator");
     const cloudParticleLayer = cloudNav.querySelector(".cloud-nav-particles");
-    const smoothPageQuery = matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
+    const smoothPageQuery = matchMedia("(min-width: 761px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)");
     const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
     let headerUpdatePending = false;
     let activeNavSection = null;

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" fill="#17202f">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h2v2H0z" fill="#639cc3" opacity=".52"/></pattern>
+    <path id="star" d="M0 -12h5v9h8v5H5v9H0V2h-8v-5h8z"/>
+  </defs>
+  <path fill="url(#dots)" d="M0 0H600V264H0z"/>
+  <use href="#star" x="61" y="70" fill="white"/>
+  <use href="#star" x="496" y="227" fill="white"/>
+  <g stroke="#17202f" stroke-width="2.5">
+    <rect x="222" y="38" width="318" height="168" rx="10"/>
+    <rect x="216" y="32" width="318" height="168" rx="10" fill="white"/>
+    <path d="M216 65H534"/>
+    <path fill="none" d="M235 81v97h275M235 113h275m-275 32h275" stroke="#dbe4ee" stroke-width="1.5"/>
+    <path d="M240 168l47-25 44 6 48-33 35 8 52-32 39-10" fill="none" stroke="#465de8" stroke-width="5"/>
+    <path d="M380 116v61m86-85v85" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <circle cx="466" cy="92" r="7" fill="#ff735d"/>
+    <rect x="79" y="111" width="224" height="122" rx="10"/>
+    <rect x="73" y="105" width="224" height="122" rx="10" fill="#f9fbff"/>
+    <path d="M94 195h181" stroke-width="4"/>
+    <rect x="197" y="186" width="17" height="18" fill="#ff735d"/>
+  </g>
+  <g font-family="monospace" font-weight="bold">
+    <text x="236" y="55" font-size="15">Projected revenue</text>
+    <text x="94" y="134" font-size="14">Monthly ad spend</text>
+    <text x="94" y="172" font-size="30">$4,000</text>
+  </g>
+  <path d="M489 46h7v7h-7zm15 0h7v7h-7z"/>
+  <path d="M211 199v43l11-11 9 17 9-5-9-16h15z" fill="white" stroke="#17202f" stroke-width="3"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" fill="#17202f">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h2v2H0z" fill="#8984d3" opacity=".55"/></pattern>
+    <path id="star" d="M0 -12h5v9h8v5H5v9H0V2h-8v-5h8z"/>
+  </defs>
+  <path fill="url(#dots)" d="M0 0H600V264H0z"/>
+  <use href="#star" x="53" y="188" fill="white"/>
+  <use href="#star" x="503" y="57" fill="white"/>
+  <g stroke="#17202f" stroke-width="2.5">
+    <rect x="85" y="38" width="342" height="179" rx="10"/>
+    <rect x="79" y="32" width="342" height="179" rx="10" fill="white"/>
+    <path d="M79 65H421"/>
+    <path d="M102 186h285M102 148h285m-285-38h285" stroke="#dbe4ee" stroke-width="1.5"/>
+    <path fill="#465de8" d="M106 145h25v40h-25zm44-21h25v61h-25zm44 10h25v51h-25zm44-29h25v80h-25zm44-20h25v100h-25z"/>
+    <rect x="317" y="111" width="220" height="119" rx="10"/>
+    <rect x="311" y="105" width="220" height="119" rx="10" fill="#f9fbff"/>
+    <path d="M333 150h17v17h-17zm0 33h17v17h-17z" fill="#ff735d"/>
+    <path d="m336 157 5 5 11-13m-16 41 5 5 11-13" fill="none" stroke-width="3"/>
+  </g>
+  <g font-family="monospace" font-weight="bold" font-size="15">
+    <text x="101" y="55">Paid acquisitions</text>
+    <text x="333" y="134">Delivery log</text>
+    <text x="363" y="164" font-size="14">Ads updated</text>
+    <text x="363" y="197" font-size="14">Report ready</text>
+  </g>
+  <path d="M378 46h7v7h-7zm15 0h7v7h-7z"/>
+  <path d="M479 188v43l11-11 9 17 9-5-9-16h15z" fill="white" stroke="#17202f" stroke-width="3"/>
+</svg>

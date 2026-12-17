@@ -1,0 +1,81 @@
+.case-intro p:not(.eyebrow) { margin-bottom: 18px; }
+.case-actions { margin-top: 30px; }
+.case-actions a:not(.button) { font-size: .93rem; }
+.controls select {
+  width: 100%;
+  min-height: 46px;
+  margin: 6px 0 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+}
+.controls #experimental { margin-bottom: 20px; }
+.controls fieldset { margin-bottom: 18px; }
+.controls dl { font-size: .94rem; }
+.results strong { font-size: clamp(1.85rem, 4vw, 3.25rem); }
+#growth { color: var(--wash); }
+.analysis-preview {
+  padding: 26px 0 0;
+  max-width: 82ch;
+}
+#report h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.analysis-preview a { font-weight: 600; }
+.analysis-preview .eyebrow { margin-bottom: 8px; }
+#report {
+  margin-top: 48px;
+  border: 2px solid var(--ink);
+  background: white;
+  box-shadow: 5px 5px 0 var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+}
+#report summary {
+  cursor: pointer;
+  background: var(--wash);
+  padding: 24px;
+  font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.2 Pixelion, monospace;
+}
+#report summary span { float: right; font: 600 1rem/2.5 "IBM Plex Mono", monospace; }
+.report-content { padding: clamp(18px, 4vw, 52px); }
+.report-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.report-top p { margin: 0; }
+#print { cursor: pointer; font-family: inherit; font-size: .9rem; }
+#report section { padding-top: 26px; border-top: 1px solid var(--line); margin-top: 26px; }
+#report p { max-width: 82ch; }
+#report table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 18px 0; font-variant-numeric: tabular-nums; }
+#report th, #report td { padding: 10px; text-align: right; border-bottom: 1px solid var(--line); }
+#report th:first-child, #report td:first-child, #report caption { text-align: left; }
+#report caption { color: var(--blue-dark); font-weight: 600; }
+#report .selected { background: var(--wash); font-weight: bold; }
+.pillars { max-width: 440px; }
+@media (max-width: 700px) {
+  #report summary span { display: block; float: none; line-height: 1.6; margin-top: 10px; }
+  #report table { font-size: clamp(.68rem, 2.9vw, .86rem); }
+  #report th, #report td { padding: 8px 3px; }
+  #report .report-content { padding-inline: 12px; font-size: .9rem; }
+  .controls select { font-size: .87rem; }
+  .controls dl { font-size: .82rem; }
+  .case-actions a:last-child { align-self: start; }
+}
+@page { size: A4; margin: 16mm; }
+@media print {
+  body { background: white; font: 10pt/1.3 system-ui, sans-serif; }
+  body > .case-nav, main > :not(#report), #report summary, #print { display: none; }
+  main, #report, #report .report-content { width: 100%; padding: 0; margin: 0; box-shadow: none; border: 0; overflow: visible; }
+  #report section, #report table { break-inside: avoid; }
+  #report section { margin-top: 8pt; padding-top: 7pt; }
+  #report h2 { font-size: 24pt; }
+  #report h3 { font-size: 15pt; margin-bottom: 5pt; }
+  #report p { margin-block: 5pt; max-width: none; }
+  #report table { font-size: 9.5pt; margin-block: 7pt; }
+  #report th, #report td { padding: 3pt; }
+  #report section:nth-of-type(5) { break-before: page; }
+}

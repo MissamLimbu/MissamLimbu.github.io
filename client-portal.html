@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Growth Portal | Missam Limbu</title>
+  <meta name="description" content="How I built a portal where WebOracle clients can track performance, review AI recommendations and generate a report at any point in the month.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="portal.css">
+  <script src="portal.js" defer></script>
+</head>
+<body class="portal">
+  <header class="case-nav">
+    <a class="logo" href="index.html" aria-label="Missam Limbu, home">ML</a>
+    <a href="index.html#work">← Selected work</a>
+  </header>
+  <main>
+    <div class="case-intro">
+      <p class="eyebrow">WebOracle / Full stack development / 2026</p>
+      <h1>Client Growth Portal</h1>
+      <p>It’s the middle of the month and the board wants to know how the marketing budget is performing. Why should a client have to call their agency, send an email and wait for a report?</p>
+      <p>I built a web application that gives WebOracle clients a live view of their connected platforms. They can see the numbers that matter to their role, ask our team to act on an AI recommendation and generate a report in time for the meeting.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="#demo">Explore demo ↓</a>
+        <a href="https://weboracle.com.au/platform/">Sign in to the portal ↗</a>
+      </div>
+    </div>
+
+    <section class="example" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Inside the dashboard</h2>
+      <p>It’s 18 December at Orbit &amp; Pine. The team is winning more customers, but Meta is getting more expensive. Switch roles, review the recommendation or generate a report for the month so far.</p>
+      <div class="dashboard">
+        <div class="dash-header">
+          <div><span class="caption">Fictional account</span><strong>Orbit &amp; Pine</strong></div>
+          <div class="filters">
+            <label>Reporting month
+              <select id="month">
+                <option value="4">December 2026</option>
+                <option value="3">November 2026</option>
+                <option value="2">October 2026</option>
+                <option value="1">September 2026</option>
+              </select>
+            </label>
+            <label>View as
+              <select id="role">
+                <option value="marketing">Marketing manager</option>
+                <option value="finance">CFO</option>
+                <option value="ceo">CEO</option>
+                <option value="board">Board</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p id="coverage"></p>
+        <div class="views" role="group" aria-label="Dashboard sections">
+          <button type="button" aria-pressed="true" aria-controls="performance">Performance</button>
+          <button type="button" aria-pressed="false" aria-controls="advice">AI analysis</button>
+          <button type="button" aria-pressed="false" aria-controls="reports">Monthly reports</button>
+        </div>
+        <div id="performance">
+          <div class="kpis" id="kpis" aria-live="polite"></div>
+          <div class="dash-grid">
+            <div class="trend">
+              <div class="filters">
+                <label>Paid acquisitions by platform
+                  <select id="channel">
+                    <option value="all">All paid channels</option>
+                    <option value="search">Google Ads</option>
+                    <option value="social">Meta Ads</option>
+                    <option value="linkedin">LinkedIn Ads</option>
+                    <option value="tiktok">TikTok Ads</option>
+                  </select>
+                </label>
+              </div>
+              <div id="chart"></div>
+              <div class="key"><span id="current"></span><span id="prior"></span></div>
+              <p id="chart-note"></p>
+            </div>
+            <div class="brief">
+              <h3 id="role-title"></h3>
+              <p id="analysis" aria-live="polite"></p>
+              <button class="inline-action" type="button" data-view="advice">Review AI suggestion →</button>
+            </div>
+          </div>
+          <div class="platforms">
+            <h3>Connected platforms</h3>
+            <div id="sources"></div>
+          </div>
+          <div class="delivery">
+            <h3>Delivery updates from Asana</h3>
+            <div id="tasks"></div>
+          </div>
+          <button class="primary-action" type="button" data-view="reports">View monthly reporting →</button>
+        </div>
+
+        <div id="advice" hidden>
+          <p class="caption" id="advice-role"></p>
+          <h3 id="suggestion"></h3>
+          <p id="evidence"></p>
+          <details id="review" open>
+            <summary>Review the recommendation</summary>
+            <p id="reason"></p>
+            <p id="next-step"></p>
+          </details>
+          <div class="decision">
+            <h3>Your response to WebOracle</h3>
+            <p>This simulation keeps your response in this tab. It cannot contact the agency or change a campaign.</p>
+            <div class="choices" role="group" aria-label="Respond to recommendation">
+              <button type="button" aria-pressed="false">Approve</button>
+              <button type="button" aria-pressed="false">On hold</button>
+              <button type="button" aria-pressed="false">Reject</button>
+            </div>
+            <p id="response" role="status"></p>
+            <div id="handoff" hidden>
+              <span class="caption">What the WebOracle team would see</span>
+              <p id="request"></p>
+              <strong id="request-action"></strong>
+              <p id="request-status"></p>
+            </div>
+          </div>
+          <button class="inline-action" type="button" data-view="reports">View monthly reporting →</button>
+        </div>
+
+        <div id="reports" hidden>
+          <div class="report-bar">
+            <div><h3 id="report-title"></h3><p id="report-description"></p></div>
+            <button id="generate" type="button" class="primary-action">Generate live report</button>
+          </div>
+          <p id="report-status" role="status"></p>
+          <div id="report-output" hidden>
+            <button type="button" id="download" class="inline-action">Download report ↓</button>
+            <article id="monthly-report"></article>
+          </div>
+        </div>
+      </div>
+      <p class="note">The real portal is invitation only. This demo runs in your browser with fictional data, sample AI commentary and simulated approvals. Reports use the selected month. The performance chart lets you inspect individual paid platforms.</p>
+      <details class="inspect">
+        <summary>Inspect the acquisition cost calculation</summary>
+        <p>A channel with ten sales and a channel with a hundred shouldn’t carry equal weight. I add their spend and sales before dividing.</p>
+        <pre><code id="source-code"></code></pre>
+        <samp id="trace"></samp>
+      </details>
+    </section>
+
+    <section class="walkthrough">
+      <h2>What I built</h2>
+      <div>
+        <h3>One client, one view of every connection</h3>
+        <p>I built the dashboard in JavaScript and connected it to a PHP backend in WordPress. Each client sees the accounts linked to their business. Google Ads, Meta Ads, LinkedIn Ads and TikTok Ads supply campaign results. Google Analytics 4 supplies website activity and qualified leads. Search Console shows which queries and pages brought people to the site.</p>
+        <p>I cache each provider’s results separately. If a connection fails, I flag the gap so a missing response never looks like a day with no sales. A client can follow paid acquisitions or qualified leads as their main outcome.</p>
+        <h3>Four ways to read the same month</h3>
+        <p>The marketing manager can trace a change to a campaign. The CFO can check how much the team spent to win each customer. The CEO can compare customer growth with lead volume. The board can see whether spend is on track and which decisions need attention.</p>
+        <p>I feed each view from the same account data. Switching roles changes which metrics and recommendations come first, so the team can discuss a single set of figures.</p>
+        <h3>From AI suggestion to client approval</h3>
+        <p>I give Claude the client’s connected metrics and relevant Asana tasks. Each recommendation has a saved review explaining the evidence and proposed next step. Reopening a review doesn’t trigger another AI request.</p>
+        <p>Clients can approve, pause or reject a recommendation. I built a WordPress REST endpoint that checks the client and recommendation before saving the decision. WebOracle can see what the client approved and mark the work complete. The team stays responsible for making campaign changes.</p>
+      </div>
+    </section>
+    <section class="walkthrough">
+      <h2>Reporting on demand</h2>
+      <div>
+        <h3>A report before the month ends</h3>
+        <p>Clients can generate and download an interim report using the latest available results. I made the reporting period explicit so readers know how many days are included. A background job prepares the report while the portal shows its progress.</p>
+        <p>The report covers performance, organic visibility, technical SEO, delivery and individual channels. It can include landing pages, keyword movements, backlinks and mobile performance alongside the work the agency has completed.</p>
+        <h3>A record they can return to</h3>
+        <p>Once the month closes, a scheduled job archives the report and its supporting data. Clients can reopen a completed month while the next one is still in progress. They can bring their own copy to a meeting without waiting for someone at the agency to compile it.</p>
+      </div>
+    </section>
+    <section class="walkthrough">
+      <h2>Where it competes</h2>
+      <div>
+        <p>Platforms like <a href="https://agencyanalytics.com/features/agency-tools">AgencyAnalytics</a> already offer dashboards and task management. I focused on the conversation that usually happens after a client opens the report.</p>
+        <p>In the demo, the CFO can see why costs rose, review the proposed Meta test and give WebOracle approval. The board can download the same month’s results. The agency keeps working in Asana, and the client can check progress without starting another email thread.</p>
+      </div>
+    </section>
+    <a class="next-case" href="health-check.html">Next case study <span>Digital Marketing Health Check →</span></a>
+  </main>
+</body>
+</html>
